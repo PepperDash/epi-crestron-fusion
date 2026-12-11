@@ -57,6 +57,8 @@ public class NewFeatureConfigTests
     [InlineData("ProgramInfoConfig", "uptime")]
     [InlineData("SystemInfoFieldConfig", "name")]
     [InlineData("SystemInfoFieldConfig", "joinNumber")]
+    [InlineData("FusionOccupancyAsset", "joinNumber")]
+    [InlineData("FusionOccupancyAsset", "name")]
     public void Config_Property_Has_JsonPropertyAttribute(string className, string jsonName)
     {
         JsonPropertyNames(ConfigType(className)).Should().Contain(jsonName);

@@ -35,6 +35,9 @@ namespace PepperDash.Essentials.Plugins
         private readonly IDictionary<uint, DynFusionStaticAsset> _staticAssets
             = new Dictionary<uint, DynFusionStaticAsset>();
 
+        private readonly IDictionary<uint, DynFusionAssetOccupancySensor> _linkedOccupancySensors
+            = new Dictionary<uint, DynFusionAssetOccupancySensor>();
+
         private static DynFusionJoinMap JoinMapStatic;
 
         public BoolFeedback FusionOnlineFeedback;
@@ -401,23 +404,32 @@ namespace PepperDash.Essentials.Plugins
                 {
                     if (_Config.Assets.OccupancySensors != null)
                     {
-                        var sensors = from occSensorConfig in _Config.Assets.OccupancySensors
-                                      select
-                                          new DynFusionAssetOccupancySensor(
-                                              occSensorConfig.Key,
-                                              occSensorConfig.LinkToDeviceKey,
-                                              FusionSymbol,
-                                              GetNextAvailableAssetNumber(FusionSymbol));
+                        foreach (var occSensorConfig in _Config.Assets.OccupancySensors)
+                        {
+                            if (occSensorConfig == null)
+                            {
+                                continue;
+                            }
 
-                        sensors
-                            .ToList()
-                            .ForEach(sensor =>
-                                FusionSymbol.AddAsset(
-                                    eAssetType.OccupancySensor,
-                                    sensor.AssetNumber,
-                                    sensor.Key,
-                                    "Occupancy Sensor",
-                                    Guid.NewGuid().ToString()));
+                            var sensor = new DynFusionAssetOccupancySensor(
+                                occSensorConfig.Key,
+                                occSensorConfig.LinkToDeviceKey,
+                                FusionSymbol,
+                                GetNextAvailableAssetNumber(FusionSymbol));
+
+                            FusionSymbol.AddAsset(
+                                eAssetType.OccupancySensor,
+                                sensor.AssetNumber,
+                                string.IsNullOrEmpty(occSensorConfig.Name) ? sensor.Key : occSensorConfig.Name,
+                                "Occupancy Sensor",
+                                Guid.NewGuid().ToString());
+
+                            // Optional SIMPL link (DynFusion's "join"); unlinked when absent, as before.
+                            if (occSensorConfig.JoinNumber > 0)
+                            {
+                                _linkedOccupancySensors.Add(occSensorConfig.JoinNumber, sensor);
+                            }
+                        }
                     }
 
                     this.LogDebug("DynFusionDevice SetupAsset: StaticAssets config {staticAssetsConfig} null",
@@ -1278,6 +1290,12 @@ namespace PepperDash.Essentials.Plugins
             {
                 var device = staticAsset.Value;
                 device.LinkToApi(trilist, joinStart, joinMapKey, bridge);
+            }
+
+            foreach (var linkedSensor in _linkedOccupancySensors)
+            {
+                // The sensor's single serial IO join is its join map's join 1, so joinStart = the configured join.
+                linkedSensor.Value.LinkToApi(trilist, linkedSensor.Key, joinMapKey, bridge);
             }
 
             foreach (var callStatisticsDevice in _callStatisticsDevices)
