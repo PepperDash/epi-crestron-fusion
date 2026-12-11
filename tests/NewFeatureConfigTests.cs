@@ -59,6 +59,7 @@ public class NewFeatureConfigTests
     [InlineData("SystemInfoFieldConfig", "joinNumber")]
     [InlineData("FusionOccupancyAsset", "joinNumber")]
     [InlineData("FusionOccupancyAsset", "name")]
+    [InlineData("FusionCustomProperty", "defaultValue")]
     public void Config_Property_Has_JsonPropertyAttribute(string className, string jsonName)
     {
         JsonPropertyNames(ConfigType(className)).Should().Contain(jsonName);

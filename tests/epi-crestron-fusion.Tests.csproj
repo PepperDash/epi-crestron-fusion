@@ -32,5 +32,6 @@
     <!-- Crestron-free logic, tested directly -->
     <Compile Include="..\src\DeviceMonitorRules.cs" Link="Linked\DeviceMonitorRules.cs" />
     <Compile Include="..\src\SystemInfoParsing.cs" Link="Linked\SystemInfoParsing.cs" />
+    <Compile Include="..\src\CustomPropertyDefaults.cs" Link="Linked\CustomPropertyDefaults.cs" />
   </ItemGroup>
 </Project>

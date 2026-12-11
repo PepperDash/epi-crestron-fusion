@@ -367,24 +367,36 @@ namespace PepperDash.Essentials.Plugins
                     {
                         foreach (var att in _Config.CustomProperties.DigitalProperties)
                         {
-                            DigitalAttributesFromFusion.Add(att.JoinNumber,
-                                new DynFusionDigitalAttribute(att.Id, att.JoinNumber));
+                            var digital = new DynFusionDigitalAttribute(att.Id, att.JoinNumber);
+                            DigitalAttributesFromFusion.Add(att.JoinNumber, digital);
+                            if (CustomPropertyDefaults.TryParseDigital(att.DefaultValue, out var b))
+                            {
+                                digital.BoolValue = b;
+                            }
                         }
                     }
                     if (_Config.CustomProperties.AnalogProperties != null)
                     {
                         foreach (var att in _Config.CustomProperties.AnalogProperties)
                         {
-                            AnalogAttributesFromFusion.Add(att.JoinNumber,
-                                new DynFusionAnalogAttribute(att.Id, att.JoinNumber));
+                            var analog = new DynFusionAnalogAttribute(att.Id, att.JoinNumber);
+                            AnalogAttributesFromFusion.Add(att.JoinNumber, analog);
+                            if (CustomPropertyDefaults.TryParseAnalog(att.DefaultValue, out var u))
+                            {
+                                analog.UShortValue = u;
+                            }
                         }
                     }
                     if (_Config.CustomProperties.SerialProperties != null)
                     {
                         foreach (var att in _Config.CustomProperties.SerialProperties)
                         {
-                            SerialAttributesFromFusion.Add(att.JoinNumber,
-                                new DynFusionSerialAttribute(att.Id, att.JoinNumber));
+                            var serial = new DynFusionSerialAttribute(att.Id, att.JoinNumber);
+                            SerialAttributesFromFusion.Add(att.JoinNumber, serial);
+                            if (att.DefaultValue != null)
+                            {
+                                serial.StringValue = att.DefaultValue;
+                            }
                         }
                     }
                 }
