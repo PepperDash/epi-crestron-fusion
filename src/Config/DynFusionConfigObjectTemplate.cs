@@ -22,5 +22,17 @@ namespace PepperDash.Essentials.Plugins.Config
 
 		[JsonProperty("callStatistics")]
         public CallStatistics CallStatistics { get; set; }
+
+		/// <summary>
+		/// Optional. Device monitoring; off when absent.
+		/// </summary>
+		[JsonProperty("deviceMonitor")]
+		public DeviceMonitorConfig DeviceMonitor { get; set; }
+
+		/// <summary>
+		/// Optional. Processor and program information; off when absent.
+		/// </summary>
+		[JsonProperty("systemInfo")]
+		public SystemInfoConfig SystemInfo { get; set; }
 	}
 }

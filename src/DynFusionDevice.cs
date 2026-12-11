@@ -43,6 +43,16 @@ namespace PepperDash.Essentials.Plugins
         public DynFusionDeviceUsage DeviceUsage;
         public FusionRoom FusionSymbol;
 
+        /// <summary>
+        /// Device monitoring; null unless the "deviceMonitor" config section is present.
+        /// </summary>
+        public DynFusionDeviceMonitor DeviceMonitor { get; private set; }
+
+        /// <summary>
+        /// Processor and program information; null unless the "systemInfo" config section is present.
+        /// </summary>
+        public DynFusionSystemInfo SystemInfo { get; private set; }
+
         public DynFusionDevice(string key, string name, DynFusionConfigObjectTemplate config)
             : base(key, name)
         {
@@ -93,7 +103,12 @@ namespace PepperDash.Essentials.Plugins
                 SetupCallStatistics();
 
                 DeviceUsageFactory();
-                // Scheduling Bits for Future 
+
+                // Optional features; each does nothing when its config section is absent.
+                SetupDeviceMonitor();
+                SetupSystemInfo();
+
+                // Scheduling Bits for Future
                 //FusionSymbol.ExtenderRoomViewSchedulingDataReservedSigs.Use();
                 //FusionSymbol.ExtenderRoomViewSchedulingDataReservedSigs.DeviceExtenderSigChange += new DeviceExtenderJoinChangeEventHandler(ExtenderRoomViewSchedulingDataReservedSigs_DeviceExtenderSigChange);
 
@@ -522,6 +537,133 @@ namespace PepperDash.Essentials.Plugins
                             this.LogDebug(ex, "Stack Trace: ");
                         }
                     }
+                }
+            }
+        }
+
+        private void SetupDeviceMonitor()
+        {
+            try
+            {
+                if (_Config.DeviceMonitor == null)
+                {
+                    return;
+                }
+
+                DeviceMonitor = new DynFusionDeviceMonitor(this, _Config.DeviceMonitor);
+
+                // Room health drives the Fusion room error message, as DynFusion did.
+                DeviceMonitor.RoomHealthMessageChanged += (sender, message) =>
+                {
+                    FusionSymbol.ErrorMessage.InputSig.StringValue = message;
+                };
+
+                DeviceMonitor.Start();
+                this.LogInformation("Device Monitor started with {count} devices", DeviceMonitor.Devices.Count);
+            }
+            catch (Exception ex)
+            {
+                this.LogError("Exception DynFusion SetupDeviceMonitor {message}", ex.Message);
+                this.LogDebug(ex, "Stack Trace: ");
+            }
+        }
+
+        private void SetupSystemInfo()
+        {
+            try
+            {
+                if (_Config.SystemInfo == null)
+                {
+                    return;
+                }
+
+                SystemInfo = new DynFusionSystemInfo(this, _Config.SystemInfo);
+
+                // Each field is also a read-only Fusion serial attribute at joinNumber - 49.
+                foreach (var field in SystemInfo.Fields)
+                {
+                    var fusionJoin = field.JoinNumber - FusionJoinOffset;
+                    FusionSymbol.AddSig(eSigType.String, fusionJoin, field.FusionName, eSigIoMask.InputSigOnly);
+
+                    if (FusionSymbol.UserDefinedStringSigDetails == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (var sigDetail in FusionSymbol.UserDefinedStringSigDetails)
+                    {
+                        if (sigDetail != null && sigDetail.Number == fusionJoin)
+                        {
+                            field.FusionFeedback.LinkInputSig(sigDetail.InputSig);
+                        }
+                    }
+                }
+
+                SystemInfo.Start();
+                this.LogInformation("System Info started with {count} fields", SystemInfo.Fields.Count);
+            }
+            catch (Exception ex)
+            {
+                this.LogError("Exception DynFusion SetupSystemInfo {message}", ex.Message);
+                this.LogDebug(ex, "Stack Trace: ");
+            }
+        }
+
+        private void LinkDeviceMonitorToApi(BasicTriList trilist, DynFusionJoinMap joinMap)
+        {
+            if (DeviceMonitor == null)
+            {
+                return;
+            }
+
+            foreach (var device in DeviceMonitor.Devices.Values)
+            {
+                var inputJoin = device.InputJoin;
+                trilist.SetBoolSigAction(inputJoin, online => DeviceMonitor.DeviceOnline(inputJoin, online));
+                trilist.SetStringSigAction(inputJoin, _ => DeviceMonitor.DeviceHeartbeat(inputJoin));
+
+                device.NameFeedback.LinkInputSig(trilist.StringInput[device.OutputJoin]);
+                device.StatusFeedback.LinkInputSig(trilist.UShortInput[device.OutputJoin]);
+                device.OkFeedback.LinkInputSig(trilist.BooleanInput[device.OutputJoin]);
+
+                var joinName = "DeviceMonitor " + device.Name;
+                if (!joinMap.Joins.ContainsKey(joinName))
+                {
+                    joinMap.Joins.Add(joinName, new JoinDataComplete(
+                        new JoinData { JoinNumber = inputJoin, JoinSpan = 1 },
+                        new JoinMetadata
+                        {
+                            JoinType = eJoinType.DigitalAnalogSerial,
+                            Description = string.Format("{0}: online/heartbeat in on {1}; name, status, OK out on {2}",
+                                device.Name, inputJoin, device.OutputJoin),
+                            JoinCapabilities = eJoinCapabilities.ToFromSIMPL
+                        }));
+                }
+            }
+        }
+
+        private void LinkSystemInfoToApi(BasicTriList trilist, DynFusionJoinMap joinMap)
+        {
+            if (SystemInfo == null)
+            {
+                return;
+            }
+
+            foreach (var field in SystemInfo.Fields)
+            {
+                field.SimplFeedback.LinkInputSig(trilist.StringInput[field.JoinNumber]);
+
+                var joinName = "SystemInfo " + field.Key;
+                if (!joinMap.Joins.ContainsKey(joinName))
+                {
+                    joinMap.Joins.Add(joinName, new JoinDataComplete(
+                        new JoinData { JoinNumber = field.JoinNumber, JoinSpan = 1 },
+                        new JoinMetadata
+                        {
+                            JoinType = eJoinType.Serial,
+                            Description = field.FusionName,
+                            JoinCapabilities = eJoinCapabilities.ToSIMPL
+                        }));
                 }
             }
         }
@@ -1181,6 +1323,9 @@ namespace PepperDash.Essentials.Plugins
                     }
                 }
             }
+            LinkDeviceMonitorToApi(trilist, joinMap);
+            LinkSystemInfoToApi(trilist, joinMap);
+
             trilist.OnlineStatusChange += (o, a) =>
             {
                 if (a.DeviceOnLine)
