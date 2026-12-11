@@ -138,7 +138,8 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 <!-- START Minimum Essentials Framework Versions -->
 ### Minimum Essentials Framework Versions
 
-- 2.20.5
+- 3.0.0
+- 3.0.0
 <!-- END Minimum Essentials Framework Versions -->
 <!-- START Config Example -->
 ### Config Example
@@ -148,84 +149,97 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
     "key": "GeneratedKey",
     "uid": 1,
     "name": "GeneratedName",
-    "type": "DynFusion",
+    "type": "DynFusionSchedule",
     "group": "Group",
     "properties": {
-        "name": "SampleString",
-        "type": "SampleString",
-        "attributeJoinOffset": "SampleValue",
-        "customAttributeJoinOffset": "SampleValue",
-        "Make": "SampleString",
-        "Model": "SampleString",
-        "attributes": {
-            "digitalAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
-                }
-            ],
-            "analogAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
-                }
-            ],
-            "serialAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
-                }
-            ]
+        "formatData": true,
+        "systemUptime": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
         },
-        "customAttributes": {
-            "digitalAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
+        "firmwareVersion": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "firmwareDate": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "hostname": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "serialNumber": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "model": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "ipAddressMain": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "ipAddressControlSubnet": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "defaultRouter": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "domain": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "dnsServers": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "macAddressMain": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "macAddressControlSubnet": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "subnetMaskMain": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "subnetMaskControlSubnet": {
+            "name": "SampleString",
+            "joinNumber": "SampleValue"
+        },
+        "programInfo": {
+            "SampleString": {
+                "name": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
+                },
+                "crestronDb": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
+                },
+                "environment": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
+                },
+                "compileDate": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
+                },
+                "programmer": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
+                },
+                "uptime": {
+                    "name": "SampleString",
+                    "joinNumber": "SampleValue"
                 }
-            ],
-            "analogAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
-                }
-            ],
-            "serialAttributes": [
-                {
-                    "SignalType": "SampleValue",
-                    "JoinNumber": "SampleValue",
-                    "Name": "SampleString",
-                    "RwType": "SampleValue",
-                    "LinkDeviceKey": "SampleString",
-                    "LinkDeviceMethod": "SampleString",
-                    "LinkDeviceFeedback": "SampleString"
-                }
-            ]
+            }
         }
     }
 }
@@ -234,8 +248,8 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 <!-- START Supported Types -->
 ### Supported Types
 
-- DynFusion
 - DynFusionSchedule
+- DynFusion
 <!-- END Supported Types -->
 <!-- START Join Maps -->
 ### Join Maps
@@ -270,7 +284,7 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 | 3 | R | SystemPowerOn |
 | 4 | R | SystemPowerOff |
 | 5 | R | DisplayPowerOn |
-| 6 | R | DisplayPowerOff |
+| 6 | R | DisplayPowerOoff |
 | 21 | R | MsgBroadcastEnabled |
 | 30 | R | AuthenticationSucceeded |
 | 31 | R | AuthenticationFailed |
@@ -280,7 +294,7 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 | Join | Type (RW) | Description |
 | --- | --- | --- |
 | 2 | R | DisplayUsage |
-| 22 | R | BroadcastMsgType |
+| 22 | R | BoradcasetMsgType |
 
 #### Serials
 
@@ -363,40 +377,64 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 <!-- START Interfaces Implemented -->
 ### Interfaces Implemented
 
-- ILogStringsWithLevel
-- ILogStrings
 - IKeyed
+- IDisposable
 <!-- END Interfaces Implemented -->
 <!-- START Base Classes -->
 ### Base Classes
 
-- JoinMapBaseAdvanced
 - EssentialsDevice
-- EventArgs
 - DynFusionAttributeBase
+- JoinMapBaseAdvanced
 - EssentialsBridgeableDevice
+- EventArgs
 <!-- END Base Classes -->
 <!-- START Public Methods -->
 ### Public Methods
 
-- public void StartDevice()
-- public void StopDevice()
-- public void StartSchedPushTimer()
-- public void ResetSchedulePushTimer()
-- public void StopSchedPushTimer()
-- public void GetRoomSchedule()
-- public void GetRoomScheduleTimeOut(object unused)
-- public void CallAction(bool value)
-- public void CallAction(uint value)
-- public void CallAction(string value)
-- public void GetRoomConfig()
-- public void SendToLog(IKeyed device, Debug.ErrorLogLevel level, string logMessage)
-- public void SendToLog(IKeyed device, string logMessage)
+- public void Config_Property_Has_JsonPropertyAttribute(string className, string jsonName)
+- public void Config_Has_Parameterless_Constructor(string className)
+- public void Device_Exposes_The_New_Features()
+- public void Timeout_Precedence_Matches_DynFusion(int device, int section, int expected)
+- public void Input_Join_Is_InputJoin_Else_JoinNumber(uint inputJoin, uint joinNumber, uint expected)
+- public void Output_Join_Defaults_To_Input_Join(uint outputJoin, uint inputJoin, uint expected)
+- public void First_Expiry_Warns_Second_Errors(DeviceMonitorStatus current, DeviceMonitorStatus expected)
+- public void Status_Values_Match_DynFusion_For_SIMPL()
+- public void Room_Ok_When_No_Room_Health_Device_Is_In_Error()
+- public void Room_Error_Lists_Room_Health_Devices_In_Error_In_Order()
+- public void Room_Ok_With_No_Devices()
+- public void Existing_Config_Key_Is_Unchanged(string className, string jsonName)
+- public void Fixed_Join_Is_Unchanged(string name, int join, string type, string capability)
+- public void New_Config_Sections_Are_Optional()
+- public void Assembly_Loads_Successfully()
+- public void Assembly_Name_Matches_Expected()
+- public void Factory_Count_Matches_Expected()
+- public void Factory_Exists_ByName(string factoryName)
+- public void All_Factories_Have_Parameterless_Constructor()
+- public void All_Factory_Sources_Set_MinimumEssentialsFrameworkVersion()
+- public void Factory_Source_Contains_TypeName(string factoryName, string typeName)
+- public void No_Duplicate_TypeNames_Across_Factory_Sources()
+- public void Digital_Default_Parses(string value, bool expected)
+- public void Digital_Default_Absent_Or_Invalid_Sends_Nothing(string? value)
+- public void Analog_Default_Parses(string value, uint expected)
+- public void Analog_Default_Absent_Or_Invalid_Sends_Nothing(string? value)
+- public void Parses_Simpl_Program()
+- public void Parses_SimplSharp_Program_Like_DynFusion()
+- public void Empty_Slot_Returns_Null(string progComments)
+- public void Missing_Fields_Become_Empty_Not_Exceptions()
+- public void ParseBetween_Matches_DynFusion_And_Never_Throws(string data, string start, string end, string expected)
+- public void ProgramKey_Format(int slot, string field, string expected)
+- public void Processor_Fields_Are_Not_Program_Keys(string? key)
 - public void SendFreeBusyStatusAvailableUntil(DateTime AvailableUntilTime)
 - public void SendFreeBusyStatusAvailable()
 - public void SendFreeBusyStatusNotAvailable()
 - public void GetRoomList()
 - public void GetAvailableRooms()
+- public void StartDevice()
+- public void StopDevice()
+- public void CallAction(bool value)
+- public void CallAction(uint value)
+- public void CallAction(string value)
 - public void CreateDevice(uint deviceNumber, string type, string name)
 - public void CreateDisplay(uint deviceNumber, string name)
 - public void CreateSource(uint sourceNumber, string name, string type)
@@ -406,21 +444,40 @@ DynFusion provides the ability to dynamically create and interact with a Fusion 
 - public void StopDevice(string key)
 - public void NameDevice(ushort deviceNumber, string name)
 - public void sendChange(string message)
+- public void GetRoomConfig()
+- public void Start()
+- public void DeviceOnline(uint inputJoin, bool online)
+- public void DeviceHeartbeat(uint inputJoin)
+- public void ReportOffline()
+- public void ReportOnline()
+- public void Start()
+- public void Dispose()
+- public void SetValue(string value)
 - public void SetupAsset(FusionStaticAssetConfig config)
+- public void StartSchedPushTimer()
+- public void ResetSchedulePushTimer()
+- public void StopSchedPushTimer()
+- public void GetRoomSchedule()
+- public void GetRoomScheduleTimeOut(object unused)
 <!-- END Public Methods -->
 <!-- START Bool Feedbacks -->
 ### Bool Feedbacks
 
 - BoolValueFeedback
 - FusionOnlineFeedback
+- OkFeedback
 <!-- END Bool Feedbacks -->
 <!-- START Int Feedbacks -->
 ### Int Feedbacks
 
 - UShortValueFeedback
+- StatusFeedback
 <!-- END Int Feedbacks -->
 <!-- START String Feedbacks -->
 ### String Feedbacks
 
 - StringValueFeedback
+- NameFeedback
+- FusionFeedback
+- SimplFeedback
 <!-- END String Feedbacks -->
