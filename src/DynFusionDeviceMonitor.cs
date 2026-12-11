@@ -172,6 +172,12 @@ namespace PepperDash.Essentials.Plugins
 			NameFeedback = new StringFeedback(() => Name);
 			StatusFeedback = new IntFeedback(() => (int)Status);
 			OkFeedback = new BoolFeedback(() => Status == DeviceMonitorStatus.Ok);
+
+			// Essentials feedbacks cache their value and report nothing until FireUpdate is called.
+			// The name never changes, so without this SIMPL would only ever receive an empty name.
+			NameFeedback.FireUpdate();
+			StatusFeedback.FireUpdate();
+			OkFeedback.FireUpdate();
 		}
 
 		/// <summary>

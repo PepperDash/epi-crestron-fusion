@@ -244,6 +244,10 @@ namespace PepperDash.Essentials.Plugins
 			FormatForSimpl = formatForSimpl;
 			FusionFeedback = new StringFeedback(() => Value);
 			SimplFeedback = new StringFeedback(() => FormatForSimpl ? string.Format("{0}: {1}", Label, Value) : Value);
+
+			// Feedbacks report nothing until FireUpdate is called; start them at the empty value.
+			FusionFeedback.FireUpdate();
+			SimplFeedback.FireUpdate();
 		}
 
 		public void SetValue(string value)
