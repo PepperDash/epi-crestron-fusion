@@ -652,6 +652,23 @@ namespace PepperDash.Essentials.Plugins
                         }));
                 }
             }
+
+            // Serial values set before the bridge connects are not resent by the EISC, so the
+            // names (set once) would never reach SIMPL. Resend everything when the bridge comes online.
+            trilist.OnlineStatusChange += (o, a) =>
+            {
+                if (!a.DeviceOnLine)
+                {
+                    return;
+                }
+
+                foreach (var device in DeviceMonitor.Devices.Values)
+                {
+                    trilist.StringInput[device.OutputJoin].StringValue = device.NameFeedback.StringValue;
+                    trilist.UShortInput[device.OutputJoin].UShortValue = (ushort)device.StatusFeedback.IntValue;
+                    trilist.BooleanInput[device.OutputJoin].BoolValue = device.OkFeedback.BoolValue;
+                }
+            };
         }
 
         private void LinkSystemInfoToApi(BasicTriList trilist, DynFusionJoinMap joinMap)
@@ -678,6 +695,20 @@ namespace PepperDash.Essentials.Plugins
                         }));
                 }
             }
+
+            // Same as the device monitor: resend the serials when the bridge comes online.
+            trilist.OnlineStatusChange += (o, a) =>
+            {
+                if (!a.DeviceOnLine)
+                {
+                    return;
+                }
+
+                foreach (var field in SystemInfo.Fields)
+                {
+                    trilist.StringInput[field.JoinNumber].StringValue = field.SimplFeedback.StringValue;
+                }
+            };
         }
 
         private void CreateStandardJoin(JoinDataComplete join, BooleanSigDataFixedName Sig)
