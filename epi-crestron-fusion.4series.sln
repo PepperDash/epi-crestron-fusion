@@ -5,6 +5,8 @@ VisualStudioVersion = 17.2.32630.192
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "epi-crestron-fusion.4series", "src\epi-crestron-fusion.4series.csproj", "{B28AA204-985A-4730-974C-FEBA5E7894C6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "epi-crestron-fusion.Tests", "tests\epi-crestron-fusion.Tests.csproj", "{76D736B2-A638-4678-9188-5221EFE86A17}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{B28AA204-985A-4730-974C-FEBA5E7894C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B28AA204-985A-4730-974C-FEBA5E7894C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B28AA204-985A-4730-974C-FEBA5E7894C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{76D736B2-A638-4678-9188-5221EFE86A17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76D736B2-A638-4678-9188-5221EFE86A17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76D736B2-A638-4678-9188-5221EFE86A17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76D736B2-A638-4678-9188-5221EFE86A17}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
